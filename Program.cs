@@ -126,14 +126,23 @@ namespace Practice_Linq
         {
             //Query 4: Вивести всі матчі збірної Германії з 2018 року по 2020 рік (включно), в яких вона на виїзді програла.
 
-            var selectedGames = games; // допиши запит
+            var selectedGames = games
+                .Where(g => g.Date.Year >= 2018 && g.Date.Year <= 2020)
+                .Where(g => g.Away_team == "Germany")
+                .Where(g => g.Away_score < g.Home_score);
 
 
             // Результат
             Console.WriteLine("\n======================== QUERY 4 ========================");
 
             //foreach
-
+            foreach (var g in selectedGames)
+            {
+                Console.WriteLine(
+                    $"{g.Date:dd.MM.yyyy} {g.Home_team} - {g.Away_team}, " +
+                    $"Score: {g.Home_score} - {g.Away_score}, " +
+                    $"Country: {g.Country}");
+            }
         }
 
         // Запит 5
