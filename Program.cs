@@ -366,13 +366,26 @@ namespace Practice_Linq
             //Query 13: Вивести ТОП-3 найпопулярніши країни для проведення матчів на нейтральному полі.
             //Вихідні країни повині мати властивості: Country - назва країни, Count - кількість ігор.  
 
-            var selectedGames = games; // допиши запит
+            var selectedGames = games
+                .Where(g => g.Neutral)
+                .GroupBy(g => g.Country)
+                .Select(gr => new
+                {
+                    Country = gr.Key,
+                    Count = gr.Count()
+                })
+                .OrderByDescending(t => t.Count)
+                .Take(3);
 
 
             // Результат
             Console.WriteLine("\n======================== QUERY 13 ========================");
 
             //foreach
+            foreach (var t in selectedGames)
+            {
+                Console.WriteLine($"{t.Country} - {t.Count}");
+            }
 
         }
 
